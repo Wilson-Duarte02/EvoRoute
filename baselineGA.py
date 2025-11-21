@@ -13,6 +13,7 @@
 from numpy.random import randint # https://numpy.org/doc/stable/reference/random/generated/numpy.random.randint.html
 from numpy.random import rand    # https://numpy.org/doc/stable/reference/random/generated/numpy.random.rand.html
 import random
+import math
 
 from abstractGA import AbstractGA
 import config
@@ -28,10 +29,12 @@ class BaselineGA(AbstractGA):
         self.fitnesses stores the fitness of each member of the population (in the order they appear in self.population). 
     """
     def produce_new_generation(self):
-    
-        # Temp code
         
-        
+        parent1 = self.tournament_selection()
+        parent2 = self.tournament_selection()
+
+        self.crossover(parent1, parent2)
+
         # calculate the new fitness and return the best individual
         self.calculate_fitness_of_population() # <-- this method is in abstractGA.py
         return (self.best_individual, self.best_fitness)   
@@ -45,12 +48,37 @@ class BaselineGA(AbstractGA):
         cities = self.convert_chromosome_to_city_list(chromosome)   
          
         total = 0
-        
-        # ENTER YOUR CODE
-                   
+
+        for index, city in enumerate(cities):
+            if index + 1 == len(cities):
+                total += city.distance_to(cities[0], self.world)
+            else:
+                total += city.distance_to(cities[index+1], self.world)
         return total 
     
-    # YOU WILL NEED TO ADD METHODS
+    def tournament_selection(self):
+        random_individuals = random.sample(self.population, 3)
+
+        tournament_fitness = [self.calculate_fitness(i) for i in random_individuals]
+        
+        for j, value in enumerate(tournament_fitness):
+            if j + 2 > len(tournament_fitness):
+                tournament_fitness[j] < tournament_fitness[0]
+            else:
+                if tournament_fitness[j] < tournament_fitness[j+1]:
+                    return random_individuals[j]
+                elif tournament_fitness[j+1] < tournament_fitness[j+2]:
+                    return random_individuals[j+1]
+                else:
+                    return random_individuals[j]
+
+    
+    def mutation():
+        ...
+    
+    def crossover(self, parent1, parent2):
+        print(f"Parent 1: {parent1}")
+        print(f"Parent 2: {parent2}")
            
            
     """ The stopping criteria. When this returns true, the GA will stop producing new generations.
