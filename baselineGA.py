@@ -29,15 +29,24 @@ class BaselineGA(AbstractGA):
         self.fitnesses stores the fitness of each member of the population (in the order they appear in self.population). 
     """
     def produce_new_generation(self):
-        
-        parent1 = self.tournament_selection()
-        parent2 = self.tournament_selection()
+        new_population = []
 
-        self.crossover(parent1, parent2)
+        for _ in range(len(self.population)):
+
+            parent1 = self.tournament_selection()
+            parent2 = self.tournament_selection()
+
+            if random.random() < config.CROSSOVER_RATE:
+                new_population = self.crossover(parent1, parent2, new_population)
+            if random.random() < config.MUTATION_RATE:
+                new_population.append(self.mutation())
+            
+        for i in range(len(new_population)):
+            self.population.append(new_population[i])
 
         # calculate the new fitness and return the best individual
         self.calculate_fitness_of_population() # <-- this method is in abstractGA.py
-        return (self.best_individual, self.best_fitness)   
+        return (self.best_individual, self.best_fitness)
     
     
     """ Sum the distance between each of the cities 
@@ -61,25 +70,59 @@ class BaselineGA(AbstractGA):
 
         tournament_fitness = [self.calculate_fitness(i) for i in random_individuals]
         
-        for j, value in enumerate(tournament_fitness):
-            if j + 2 > len(tournament_fitness):
-                tournament_fitness[j] < tournament_fitness[0]
+        for index, value in enumerate(tournament_fitness):
+            if index + 2 > len(tournament_fitness):
+                tournament_fitness[index] < tournament_fitness[0]
             else:
-                if tournament_fitness[j] < tournament_fitness[j+1]:
-                    return random_individuals[j]
-                elif tournament_fitness[j+1] < tournament_fitness[j+2]:
-                    return random_individuals[j+1]
+                if tournament_fitness[index] < tournament_fitness[index+1]:
+                    return random_individuals[index]
+                elif tournament_fitness[index+1] < tournament_fitness[index+2]:
+                    return random_individuals[index+1]
                 else:
-                    return random_individuals[j]
+                    return random_individuals[index]
 
     
-    def mutation():
-        ...
+    def mutation(self):
+        random_individual = random.sample(self.population, 1)
+        random_individual_cities = self.convert_chromosome_to_city_list(random_individual[0])
+
+        random_cities = random.sample(random_individual_cities, 2)
+        random_cities_index = []
+
+        for index, value in enumerate(random_cities):
+            random_cities_index.append(random_individual_cities.index(value))
+
+        random_individual_cities[random_cities_index[0]] = random_cities[1]
+        random_individual_cities[random_cities_index[1]] = random_cities[0]
+        random_individual_chromosome = self.convert_city_list_to_chromosome(random_individual_cities)
+
+        return random_individual_chromosome
     
-    def crossover(self, parent1, parent2):
-        print(f"Parent 1: {parent1}")
-        print(f"Parent 2: {parent2}")
-           
+    def crossover(self, parent_1, parent_2, new_population):
+        crossover_point = random.randint(2, len(parent_1) - 2)
+
+        offspring_1 = []
+        offspring_2 = []
+
+        for i in range(crossover_point):
+            offspring_1.append(parent_1[i])
+        
+        for index, value in enumerate(parent_2):
+            if value not in offspring_1:
+                offspring_1.append(value)
+
+        for i in range(crossover_point):
+            offspring_2.append(parent_2[i])
+        
+        for index, value in enumerate(parent_1):
+            if value not in offspring_2:
+                offspring_2.append(value)
+        
+        new_population.append(offspring_1)
+        new_population.append(offspring_2)
+
+        return new_population
+
            
     """ The stopping criteria. When this returns true, the GA will stop producing new generations.
         We have given you one implementation of this -- you could try out other implementations.
