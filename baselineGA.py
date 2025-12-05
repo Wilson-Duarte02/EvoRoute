@@ -17,6 +17,7 @@ import math
 
 from abstractGA import AbstractGA
 import config
+from pose import Pose
            
 """ A GA to solve the TSP
     This class extends the AbstractGA class.
@@ -31,18 +32,21 @@ class BaselineGA(AbstractGA):
     def produce_new_generation(self):
         new_population = []
 
-        for _ in range(len(self.population)):
+        while len(new_population) < config.POPULATION_SIZE:
+            for _ in range(len(self.population)):
 
-            parent1 = self.tournament_selection()
-            parent2 = self.tournament_selection()
+                parent1 = self.tournament_selection()
+                parent2 = self.tournament_selection()
 
-            if random.random() < config.CROSSOVER_RATE:
-                new_population = self.crossover(parent1, parent2, new_population)
-            if random.random() < config.MUTATION_RATE:
-                new_population.append(self.mutation())
+                if random.random() < config.CROSSOVER_RATE:
+                    new_population = self.crossover(parent1, parent2, new_population)
+                
+                if len(new_population) > 2:
+                    random_offspring = random.sample(new_population, 1)
+                    if random.random() < config.MUTATION_RATE:
+                        new_population.append(self.mutation(random_offspring))
             
-        for i in range(len(new_population)):
-            self.population.append(new_population[i])
+        self.population = new_population
 
         # calculate the new fitness and return the best individual
         self.calculate_fitness_of_population() # <-- this method is in abstractGA.py
@@ -53,18 +57,78 @@ class BaselineGA(AbstractGA):
         EDIT THIS: you will need to add the code that calculates the fitness of a single individual/chromosome
         (Note, the calculate_fitness_of_population() method in AbstractGA loops through the population.)
     """
-    def calculate_fitness(self, chromosome):    
-        cities = self.convert_chromosome_to_city_list(chromosome)   
-         
+    def calculate_fitness(self, chromosome):
+        chromosome_cities_list = self.convert_chromosome_to_city_list(chromosome)
+
         total = 0
 
-        for index, city in enumerate(cities):
-            if index + 1 == len(cities):
-                total += city.distance_to(cities[0], self.world)
+        for index, city in enumerate(chromosome_cities_list):
+            if index + 1 >= len(chromosome_cities_list):
+                total += self.a_star_search(city.pose, chromosome_cities_list[0].pose)
             else:
-                total += city.distance_to(cities[index+1], self.world)
-        return total 
-    
+                total += self.a_star_search(city.pose, chromosome_cities_list[index + 1].pose)
+
+        return total
+
+        
+    def a_star_search(self, start, goal):
+        current_cost = 0
+        heuristic_estimate = math.dist([start.x, start.y], [goal.x, goal.y])
+        estimated_cost_function = current_cost + heuristic_estimate
+
+        current_node = {
+            "node_pose": start,
+            "current_cost": current_cost,
+            "euclidean_cost": heuristic_estimate,
+            "cost_function": estimated_cost_function
+        }
+
+        frontiers = [current_node]
+        explored = []
+
+        while frontiers:
+
+            if current_node["node_pose"] == goal:
+                current_cost = current_node["current_cost"]
+                return current_cost
+            
+            explored.append(current_node["node_pose"])
+            
+            cost_functions = []
+            
+            for index, node in enumerate(frontiers):
+                cost_functions.append(node['cost_function'])
+                sorted_cost_functions = sorted(cost_functions)
+                min_cost_node = next(filter(lambda x: x["cost_function"] == sorted_cost_functions[0], frontiers), None)
+                frontiers.pop(frontiers.index(min_cost_node))
+            
+            min_cost_node_pose = min_cost_node["node_pose"]
+            min_cost_node_heuristic_cost = min_cost_node["euclidean_cost"]
+
+            for actions in self.world.get_actions(min_cost_node_pose):
+                neighbor_heuristic_cost = math.dist([actions.x, actions.y], [goal.x, goal.y])
+                neighbor_cost_function = (current_cost + 1) + neighbor_heuristic_cost
+                
+                if actions == goal:
+                    return current_cost + 1
+                elif neighbor_heuristic_cost <= min_cost_node_heuristic_cost and actions not in explored:
+                    
+                    current_node.update({"node_pose": actions})
+                    current_node.update({"current_cost": current_cost + 1})
+                    current_node.update({"euclidean_cost": neighbor_heuristic_cost})
+                    current_node.update({"cost_function": neighbor_cost_function})
+
+                    frontiers.append(current_node)
+
+                    current_cost += 1
+                    break
+                elif actions not in explored:
+                    explored.append(actions)
+                else:
+                    continue
+
+
+        
     def tournament_selection(self):
         random_individuals = random.sample(self.population, 3)
 
@@ -72,7 +136,8 @@ class BaselineGA(AbstractGA):
         
         for index, value in enumerate(tournament_fitness):
             if index + 2 > len(tournament_fitness):
-                tournament_fitness[index] < tournament_fitness[0]
+                if tournament_fitness[index] < tournament_fitness[0]:
+                    return tournament_fitness[index]
             else:
                 if tournament_fitness[index] < tournament_fitness[index+1]:
                     return random_individuals[index]
@@ -82,21 +147,20 @@ class BaselineGA(AbstractGA):
                     return random_individuals[index]
 
     
-    def mutation(self):
-        random_individual = random.sample(self.population, 1)
-        random_individual_cities = self.convert_chromosome_to_city_list(random_individual[0])
+    def mutation(self, offspring):
+        offspring_cities = self.convert_chromosome_to_city_list(offspring[0])
 
-        random_cities = random.sample(random_individual_cities, 2)
+        random_cities = random.sample(offspring_cities, 2)
         random_cities_index = []
 
         for index, value in enumerate(random_cities):
-            random_cities_index.append(random_individual_cities.index(value))
+            random_cities_index.append(offspring_cities.index(value))
 
-        random_individual_cities[random_cities_index[0]] = random_cities[1]
-        random_individual_cities[random_cities_index[1]] = random_cities[0]
-        random_individual_chromosome = self.convert_city_list_to_chromosome(random_individual_cities)
+        offspring_cities[random_cities_index[0]] = random_cities[1]
+        offspring_cities[random_cities_index[1]] = random_cities[0]
+        mutated_offspring_chromosome = self.convert_city_list_to_chromosome(offspring_cities)
 
-        return random_individual_chromosome
+        return mutated_offspring_chromosome
     
     def crossover(self, parent_1, parent_2, new_population):
         crossover_point = random.randint(2, len(parent_1) - 2)
@@ -123,7 +187,6 @@ class BaselineGA(AbstractGA):
 
         return new_population
 
-           
     """ The stopping criteria. When this returns true, the GA will stop producing new generations.
         We have given you one implementation of this -- you could try out other implementations.
     """

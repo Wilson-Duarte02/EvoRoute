@@ -28,3 +28,6 @@ CROSSOVER_RATE = 0.2
 MUTATION_RATE = 0.05
 
 MAX_NUMBER_OF_GENERATIONS = 20
+
+#Number of Elite (high fitness) individuals
+NUMBER_OF_ELITE_INDIVIDUALS = 5

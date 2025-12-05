@@ -12,6 +12,7 @@
 from world import World
 from baselineGA  import *
 from environment import Environment
+from elitistGA import *
 
 import time
 
@@ -21,7 +22,7 @@ def main():
     display = Environment(world, "world -- cities in random order")  
     
     # Run the GA
-    ga = BaselineGA(world) # <-- if you write multiple different GAs to compare, you can modify this line to test them out
+    ga = ElitistGA(world) # <-- if you write multiple different GAs to compare, you can modify this line to test them out
     solution, fitness = ga.run_GA()
     
     # show cities in the order provided by the GA
