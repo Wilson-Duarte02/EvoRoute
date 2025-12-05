@@ -77,6 +77,7 @@ class ElitistGA(AbstractGA):
 
         
     def a_star_search(self, start, goal):
+
         current_cost = 0
         heuristic_estimate = math.dist([start.x, start.y], [goal.x, goal.y])
         estimated_cost_function = current_cost + heuristic_estimate
@@ -111,6 +112,7 @@ class ElitistGA(AbstractGA):
             min_cost_node_heuristic_cost = min_cost_node["euclidean_cost"]
 
             for actions in self.world.get_actions(min_cost_node_pose):
+
                 neighbor_heuristic_cost = math.dist([actions.x, actions.y], [goal.x, goal.y])
                 neighbor_cost_function = (current_cost + 1) + neighbor_heuristic_cost
                 

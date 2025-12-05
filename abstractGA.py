@@ -9,6 +9,7 @@
 
 from abc import ABC, abstractmethod
 import random
+import statistics as stat
 
 import config
 
@@ -46,8 +47,24 @@ class AbstractGA(ABC):
         # Run GA until stopping criteria is met (e.g. number of generations reached) -- you could experiment with alternative stopping criteria
         while not self.finished():
             self.produce_new_generation()  
-            self.number_of_generations = self.number_of_generations + 1          
-            print ("number of generations =", self.number_of_generations, " best fitness = ", self.best_fitness)
+            self.number_of_generations = self.number_of_generations + 1
+
+            print("---------------------------------------------------------")
+            print()          
+            print(f"Generation Number: {self.number_of_generations}")
+            print(f"Best Fitness: {self.best_fitness}")
+            print()
+            print("---------------------------------------------------------")
+            print("Statistics:")
+            print()
+            print(f"Generation Mean: {stat.mean(self.fitnesses):.2f}")
+            print(f"Generation Median: {stat.median(self.fitnesses):.2f}")
+            print(f"Generation Mode: {stat.mode(self.fitnesses):.2f}")
+            print(f"Generation Range: {max(self.fitnesses)-min(self.fitnesses):.2f}")
+            print(f"Generation Variance: {stat.pvariance(self.fitnesses):.2f}")
+            print(f"Generation Standard Deviation: {stat.pstdev(self.fitnesses):.2f}")
+            print()
+            print("---------------------------------------------------------")
             
         # return the best discovered solution and its fitness
         return (self.convert_chromosome_to_city_list(self.best_individual), self.best_fitness) 

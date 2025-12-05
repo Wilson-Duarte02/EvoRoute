@@ -18,11 +18,61 @@ import time
 
 def main():
     world = World()
-    # show cities in the random order they were created in
-    display = Environment(world, "world -- cities in random order")  
-    
+      
+    print("#########################################################")
+    print()
+    print("Travelling Salesman Problem Genetic Algorithm")
+    print()
+    print("#########################################################")
+    print()
+
     # Run the GA
-    ga = ElitistGA(world) # <-- if you write multiple different GAs to compare, you can modify this line to test them out
+    while True:
+        print("Which Genetic Algorithm would you like to use: ")
+        print("- Baseline Genetic Algorithm")
+        print("- Elitist Genetic Algorithm")
+        print()
+        print("---------------------------------------------------------")
+        print()
+        user_input = input("(Baseline, Elitist) -> ")
+        print()
+        print("---------------------------------------------------------")
+        print()
+
+        if user_input.lower() == "baseline":
+            print("---------------------------------------------------------")
+            print()
+            print("Baseline Description...")
+            print()
+            print("---------------------------------------------------------")
+            print()
+            input("Press any key to continue")
+            print()
+            print("---------------------------------------------------------")
+
+            # show cities in the random order they were created in
+            display = Environment(world, "world -- cities in random order")
+            ga = BaselineGA(world)
+            break
+        elif user_input.lower() == "elitist":
+            print("---------------------------------------------------------")
+            print()
+            print("Elitist Description...")
+            print()
+            print("---------------------------------------------------------")
+            print()
+            input("Press any key to continue")
+            print()
+            print("---------------------------------------------------------")
+
+            # show cities in the random order they were created in
+            display = Environment(world, "world -- cities in random order")
+            ga = ElitistGA(world)
+            break
+        else:
+            print(f"That is not an option")
+            print(f"Please try again!")
+
     solution, fitness = ga.run_GA()
     
     # show cities in the order provided by the GA
