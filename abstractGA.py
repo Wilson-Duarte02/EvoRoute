@@ -8,6 +8,7 @@
 """
 
 from abc import ABC, abstractmethod
+from scipy import stats
 import random
 import statistics as stat
 
@@ -61,8 +62,11 @@ class AbstractGA(ABC):
             print(f"Generation Median: {stat.median(self.fitnesses):.2f}")
             print(f"Generation Mode: {stat.mode(self.fitnesses):.2f}")
             print(f"Generation Range: {max(self.fitnesses)-min(self.fitnesses):.2f}")
+            print(f"Generation Interquartile Range: {stats.iqr(self.fitnesses):.2f}")
             print(f"Generation Variance: {stat.pvariance(self.fitnesses):.2f}")
             print(f"Generation Standard Deviation: {stat.pstdev(self.fitnesses):.2f}")
+            print(f"Generation Skewness: {stats.skew(self.fitnesses):.2f}")
+            print(f"Generation Kurtosis: {stats.kurtosis(self.fitnesses):.2f}")
             print()
             print("---------------------------------------------------------")
             
