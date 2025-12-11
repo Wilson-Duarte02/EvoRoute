@@ -47,7 +47,7 @@ class AbstractGA(ABC):
         self.number_of_generations = 1 # initial population = 1st generation
 
         if config.GA_SELECTION == "baseline":
-            with open('baseline_results.csv', 'w') as file:
+            with open('CSV_Files/baseline_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
                 csv_writer.writerow(["Generation Number", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
                 csv_writer.writerow([f"{self.number_of_generations}",
@@ -61,7 +61,7 @@ class AbstractGA(ABC):
                                          f"{stats.skew(self.fitnesses):.2f}",
                                          f"{stats.kurtosis(self.fitnesses):.2f}"])
         elif config.GA_SELECTION == "elitist":
-            with open('elitist_results.csv', 'w') as file:
+            with open('CSV_Files/elitist_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
                 csv_writer.writerow(["Generation Number", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
                 csv_writer.writerow([f"{self.number_of_generations}",
@@ -101,7 +101,7 @@ class AbstractGA(ABC):
             print("---------------------------------------------------------")
 
             if config.GA_SELECTION == "baseline":
-                with open('baseline_results.csv', 'a') as file:
+                with open('CSV_Files/baseline_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
                                          f"{stat.mean(self.fitnesses):.2f}",
@@ -114,7 +114,7 @@ class AbstractGA(ABC):
                                          f"{stats.skew(self.fitnesses):.2f}",
                                          f"{stats.kurtosis(self.fitnesses):.2f}"])
             elif config.GA_SELECTION == "elitist":
-                with open('elitist_results.csv', 'a') as file:
+                with open('CSV_Files/elitist_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
                                          f"{stat.mean(self.fitnesses):.2f}",

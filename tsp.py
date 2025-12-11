@@ -47,133 +47,147 @@ def main():
             print()
             print(f"That is not an option")
             print(f"Please try again!")
-
-    print()
-    print("Algorithm Config Settings")
-    print()
-
-    while True:
-        print("How many cities would you like?")
-        print("(You can choose any number or simply type 'default' which is 8)")
-        cities_input = input("- ")
-
-        if cities_input.lower() == "default":
-            break
-        elif int(cities_input) % 1 == 0:
-            config.NUMBER_OF_CITIES = int(cities_input)
-            break
-        else:
-            print()
-            print("That is not an option")
-            print("Please try again!")
     
     while True:
         print()
-        print("What is the population size?")
-        print("(You can choose any number or simply type 'default' which is 30)")
-        population_input = input("- ")
+        print("Would you like the default settings?")
+        print("Yes or No")
+        user_choice = input("- ")
 
-        if population_input.lower() == "default":
+        if user_choice.lower() == "yes":
             break
-        elif int(population_input) % 1 == 0:
-            config.POPULATION_SIZE = int(population_input)
-            break
-        else:
+        elif user_choice.lower() == "no":
             print()
-            print("That is not an option")
-            print("Please try again!")
-    
-    while True:
-        print()
-        print("What is the crossover rate?")
-        print("(You can choose any number or simply type 'default' which is 0.2 (20%))")
-        crossover_rate_input = input("- ")
+            print("Algorithm Config Settings")
+            print()
 
-        if crossover_rate_input.lower() == "default":
-            break
-        elif float(crossover_rate_input) > 1:
-            print()
-            print("That number is too big!")
-            print("Please try again!")
-        elif float(crossover_rate_input) % float(crossover_rate_input) == 0:
-            config.CROSSOVER_RATE = float(crossover_rate_input)
-            break
-        else:
-            print()
-            print("That is not an option")
-            print("Please try again!")
-    
-    while True:
-        print()
-        print("What is the mutation rate?")
-        print("(You can choose any number or simply type 'default' which is 0.05 (5%))")
-        mutation_rate_input = input("- ")
+            while True:
+                print("How many cities would you like?")
+                print("(You can choose any number or simply type 'default' which is 8)")
+                cities_input = input("- ")
 
-        if mutation_rate_input.lower() == "default":
-            break
-        elif float(mutation_rate_input) > 1:
-            print()
-            print("That number is too big!")
-            print("Please try again!")
-        elif float(mutation_rate_input) % float(mutation_rate_input) == 0:
-            config.MUTATION_RATE = float(mutation_rate_input)
-            break
-        else:
-            print()
-            print("That is not an option")
-            print("Please try again!")
-    
-    while True:
-        print()
-        print("Which selection method would you like?")
-        print("- Default (tournament)")
-        print("- Elitist")
-        selection_input = input("- ")
+                if cities_input.lower() == "default":
+                    break
+                elif int(cities_input) % 1 == 0:
+                    config.NUMBER_OF_CITIES = int(cities_input)
+                    break
+                else:
+                    print()
+                    print("That is not an option")
+                    print("Please try again!")
+            
+            while True:
+                print()
+                print("What is the population size?")
+                print("(You can choose any number or simply type 'default' which is 30)")
+                population_input = input("- ")
 
-        if selection_input.lower() == "default" or selection_input.lower() == "tournament":
-            break
-        elif selection_input.lower() == "elitist":
-            config.SELECTION_METHOD = "elitist"
-            break
-        else:
-            print()
-            print("That is not an option")
-            print("Please try again!")
+                if population_input.lower() == "default":
+                    break
+                elif int(population_input) % 1 == 0:
+                    config.POPULATION_SIZE = int(population_input)
+                    break
+                else:
+                    print()
+                    print("That is not an option")
+                    print("Please try again!")
+            
+            while True:
+                print()
+                print("What is the crossover rate?")
+                print("(You can choose any number or simply type 'default' which is 0.2 (20%))")
+                crossover_rate_input = input("- ")
+
+                if crossover_rate_input.lower() == "default":
+                    break
+                elif float(crossover_rate_input) > 1:
+                    print()
+                    print("That number is too big!")
+                    print("Please try again!")
+                elif float(crossover_rate_input) % float(crossover_rate_input) == 0:
+                    config.CROSSOVER_RATE = float(crossover_rate_input)
+                    break
+                else:
+                    print()
+                    print("That is not an option")
+                    print("Please try again!")
+            
+            while True:
+                print()
+                print("What is the mutation rate?")
+                print("(You can choose any number or simply type 'default' which is 0.05 (5%))")
+                mutation_rate_input = input("- ")
+
+                if mutation_rate_input.lower() == "default":
+                    break
+                elif float(mutation_rate_input) > 1:
+                    print()
+                    print("That number is too big!")
+                    print("Please try again!")
+                elif float(mutation_rate_input) % float(mutation_rate_input) == 0:
+                    config.MUTATION_RATE = float(mutation_rate_input)
+                    break
+                else:
+                    print()
+                    print("That is not an option")
+                    print("Please try again!")
+            
+            while True:
+                print()
+                print("Which selection method would you like?")
+                print("- Default (tournament)")
+                print("- Elitist")
+                selection_input = input("- ")
+
+                if selection_input.lower() == "default" or selection_input.lower() == "tournament":
+                    break
+                elif selection_input.lower() == "elitist":
+                    config.SELECTION_METHOD = "elitist"
+                    break
+                else:
+                    print()
+                    print("That is not an option")
+                    print("Please try again!")
+                
+            while True:
+                print()
+                print("Which crossover method would you like?")
+                print("- Default (single point)")
+                crossover_input = input("- ")
+
+                if crossover_input.lower() == "default" or crossover_input.lower() == "single point":
+                    break
+                else:
+                    print()
+                    print("That is not an option")
+                    print("Please try again!")
+
+            while True:
+                print()
+                print("Which mutation method would you like?")
+                print("- Default (simple)")
+                mutation_input = input("- ")
+
+                if mutation_input.lower() == "default" or mutation_input.lower() == "simple":
+                    break
+                else:
+                    print()
+                    print("That is not an option")
+                    print("Please try again!") 
+            
+            while True:
+                print()
+                print("Which search method would you like?")
+                print("- Default (a star)")
+                search_input = input("- ")
+
+                if search_input.lower() == "default" or search_input.lower() == "tournament":
+                    break
+                else:
+                    print()
+                    print("That is not an option")
+                    print("Please try again!")
         
-    while True:
-        print()
-        print("Which crossover method would you like?")
-        print("- Default (single point)")
-        crossover_input = input("- ")
-
-        if crossover_input.lower() == "default" or crossover_input.lower() == "single point":
-            break
-        else:
-            print()
-            print("That is not an option")
-            print("Please try again!")
-
-    while True:
-        print()
-        print("Which mutation method would you like?")
-        print("- Default (simple)")
-        mutation_input = input("- ")
-
-        if mutation_input.lower() == "default" or mutation_input.lower() == "simple":
-            break
-        else:
-            print()
-            print("That is not an option")
-            print("Please try again!") 
-    
-    while True:
-        print()
-        print("Which search method would you like?")
-        print("- Default (a star)")
-        search_input = input("- ")
-
-        if search_input.lower() == "default" or search_input.lower() == "tournament":
-            break
         else:
             print()
             print("That is not an option")
