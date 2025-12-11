@@ -29,5 +29,12 @@ MUTATION_RATE = 0.05
 
 MAX_NUMBER_OF_GENERATIONS = 20
 
-#Number of Elite (high fitness) individuals
+#Number of Elite (best fitness) individuals
 NUMBER_OF_ELITE_INDIVIDUALS = 5
+
+#GA Method Selections
+GA_SELECTION = "baseline"
+SELECTION_METHOD = "tournament"
+CROSSOVER_METHOD = "single point"
+MUTATION_METHOD = "mutation"
+SEARCH_METHOD = "a star"

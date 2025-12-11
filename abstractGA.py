@@ -11,6 +11,7 @@ from abc import ABC, abstractmethod
 from scipy import stats
 import random
 import statistics as stat
+import csv
 
 import config
 
@@ -44,7 +45,36 @@ class AbstractGA(ABC):
         self.initialise_population()      
         self.calculate_fitness_of_population()     
         self.number_of_generations = 1 # initial population = 1st generation
-    
+
+        if config.GA_SELECTION == "baseline":
+            with open('baseline_results.csv', 'w') as file:
+                csv_writer = csv.writer(file)
+                csv_writer.writerow(["Generation Number", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
+                csv_writer.writerow([f"{self.number_of_generations}",
+                                         f"{stat.mean(self.fitnesses):.2f}",
+                                         f"{stat.median(self.fitnesses):.2f}",
+                                         f"{stat.mode(self.fitnesses):.2f}",
+                                         f"{max(self.fitnesses)-min(self.fitnesses):.2f}",
+                                         f"{stats.iqr(self.fitnesses):.2f}",
+                                         f"{stat.pvariance(self.fitnesses):.2f}",
+                                         f"{stat.pstdev(self.fitnesses):.2f}",
+                                         f"{stats.skew(self.fitnesses):.2f}",
+                                         f"{stats.kurtosis(self.fitnesses):.2f}"])
+        elif config.GA_SELECTION == "elitist":
+            with open('elitist_results.csv', 'w') as file:
+                csv_writer = csv.writer(file)
+                csv_writer.writerow(["Generation Number", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
+                csv_writer.writerow([f"{self.number_of_generations}",
+                                         f"{stat.mean(self.fitnesses):.2f}",
+                                         f"{stat.median(self.fitnesses):.2f}",
+                                         f"{stat.mode(self.fitnesses):.2f}",
+                                         f"{max(self.fitnesses)-min(self.fitnesses):.2f}",
+                                         f"{stats.iqr(self.fitnesses):.2f}",
+                                         f"{stat.pvariance(self.fitnesses):.2f}",
+                                         f"{stat.pstdev(self.fitnesses):.2f}",
+                                         f"{stats.skew(self.fitnesses):.2f}",
+                                         f"{stats.kurtosis(self.fitnesses):.2f}"])
+
         # Run GA until stopping criteria is met (e.g. number of generations reached) -- you could experiment with alternative stopping criteria
         while not self.finished():
             self.produce_new_generation()  
@@ -69,7 +99,34 @@ class AbstractGA(ABC):
             print(f"Generation Kurtosis: {stats.kurtosis(self.fitnesses):.2f}")
             print()
             print("---------------------------------------------------------")
-            
+
+            if config.GA_SELECTION == "baseline":
+                with open('baseline_results.csv', 'a') as file:
+                    csv_writer = csv.writer(file)
+                    csv_writer.writerow([f"{self.number_of_generations}",
+                                         f"{stat.mean(self.fitnesses):.2f}",
+                                         f"{stat.median(self.fitnesses):.2f}",
+                                         f"{stat.mode(self.fitnesses):.2f}",
+                                         f"{max(self.fitnesses)-min(self.fitnesses):.2f}",
+                                         f"{stats.iqr(self.fitnesses):.2f}",
+                                         f"{stat.pvariance(self.fitnesses):.2f}",
+                                         f"{stat.pstdev(self.fitnesses):.2f}",
+                                         f"{stats.skew(self.fitnesses):.2f}",
+                                         f"{stats.kurtosis(self.fitnesses):.2f}"])
+            elif config.GA_SELECTION == "elitist":
+                with open('elitist_results.csv', 'a') as file:
+                    csv_writer = csv.writer(file)
+                    csv_writer.writerow([f"{self.number_of_generations}",
+                                         f"{stat.mean(self.fitnesses):.2f}",
+                                         f"{stat.median(self.fitnesses):.2f}",
+                                         f"{stat.mode(self.fitnesses):.2f}",
+                                         f"{max(self.fitnesses)-min(self.fitnesses):.2f}",
+                                         f"{stats.iqr(self.fitnesses):.2f}",
+                                         f"{stat.pvariance(self.fitnesses):.2f}",
+                                         f"{stat.pstdev(self.fitnesses):.2f}",
+                                         f"{stats.skew(self.fitnesses):.2f}",
+                                         f"{stats.kurtosis(self.fitnesses):.2f}"])
+                    
         # return the best discovered solution and its fitness
         return (self.convert_chromosome_to_city_list(self.best_individual), self.best_fitness) 
         
