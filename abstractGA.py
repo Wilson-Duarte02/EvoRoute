@@ -49,31 +49,35 @@ class AbstractGA(ABC):
         if config.GA_SELECTION == "baseline":
             with open('CSV_Files/baseline_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
-                csv_writer.writerow(["Generation Number", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
+                csv_writer.writerow(["Generation Number", "Best Fitness", "Worst Fitness", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
                 csv_writer.writerow([f"{self.number_of_generations}",
-                                         f"{stat.mean(self.fitnesses):.2f}",
-                                         f"{stat.median(self.fitnesses):.2f}",
-                                         f"{stat.mode(self.fitnesses):.2f}",
-                                         f"{max(self.fitnesses)-min(self.fitnesses):.2f}",
-                                         f"{stats.iqr(self.fitnesses):.2f}",
-                                         f"{stat.pvariance(self.fitnesses):.2f}",
-                                         f"{stat.pstdev(self.fitnesses):.2f}",
-                                         f"{stats.skew(self.fitnesses):.2f}",
-                                         f"{stats.kurtosis(self.fitnesses):.2f}"])
+                                    f"{self.best_fitness}",
+                                    f"{max(self.fitnesses)}",
+                                    f"{stat.mean(self.fitnesses):.2f}",
+                                    f"{stat.median(self.fitnesses):.2f}",
+                                    f"{stat.mode(self.fitnesses):.2f}",
+                                    f"{max(self.fitnesses)-min(self.fitnesses):.2f}",
+                                    f"{stats.iqr(self.fitnesses):.2f}",
+                                    f"{stat.pvariance(self.fitnesses):.2f}",
+                                    f"{stat.pstdev(self.fitnesses):.2f}",
+                                    f"{stats.skew(self.fitnesses):.2f}",
+                                    f"{stats.kurtosis(self.fitnesses):.2f}"])
         elif config.GA_SELECTION == "elitist":
             with open('CSV_Files/elitist_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
-                csv_writer.writerow(["Generation Number", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
+                csv_writer.writerow(["Generation Number", "Best Fitness", "Worst Fitness", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
                 csv_writer.writerow([f"{self.number_of_generations}",
-                                         f"{stat.mean(self.fitnesses):.2f}",
-                                         f"{stat.median(self.fitnesses):.2f}",
-                                         f"{stat.mode(self.fitnesses):.2f}",
-                                         f"{max(self.fitnesses)-min(self.fitnesses):.2f}",
-                                         f"{stats.iqr(self.fitnesses):.2f}",
-                                         f"{stat.pvariance(self.fitnesses):.2f}",
-                                         f"{stat.pstdev(self.fitnesses):.2f}",
-                                         f"{stats.skew(self.fitnesses):.2f}",
-                                         f"{stats.kurtosis(self.fitnesses):.2f}"])
+                                    f"{self.best_fitness}",
+                                    f"{max(self.fitnesses)}",
+                                    f"{stat.mean(self.fitnesses):.2f}",
+                                    f"{stat.median(self.fitnesses):.2f}",
+                                    f"{stat.mode(self.fitnesses):.2f}",
+                                    f"{max(self.fitnesses)-min(self.fitnesses):.2f}",
+                                    f"{stats.iqr(self.fitnesses):.2f}",
+                                    f"{stat.pvariance(self.fitnesses):.2f}",
+                                    f"{stat.pstdev(self.fitnesses):.2f}",
+                                    f"{stats.skew(self.fitnesses):.2f}",
+                                    f"{stats.kurtosis(self.fitnesses):.2f}"])
 
         # Run GA until stopping criteria is met (e.g. number of generations reached) -- you could experiment with alternative stopping criteria
         while not self.finished():
@@ -84,6 +88,7 @@ class AbstractGA(ABC):
             print()          
             print(f"Generation Number: {self.number_of_generations}")
             print(f"Best Fitness: {self.best_fitness}")
+            print(f"Worst Fitness: {max(self.fitnesses)}")
             print()
             print("---------------------------------------------------------")
             print("Statistics:")
@@ -104,6 +109,8 @@ class AbstractGA(ABC):
                 with open('CSV_Files/baseline_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
+                                         f"{self.best_fitness}",
+                                         f"{max(self.fitnesses)}",
                                          f"{stat.mean(self.fitnesses):.2f}",
                                          f"{stat.median(self.fitnesses):.2f}",
                                          f"{stat.mode(self.fitnesses):.2f}",
@@ -117,6 +124,8 @@ class AbstractGA(ABC):
                 with open('CSV_Files/elitist_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
+                                         f"{self.best_fitness}",
+                                         f"{max(self.fitnesses)}",
                                          f"{stat.mean(self.fitnesses):.2f}",
                                          f"{stat.median(self.fitnesses):.2f}",
                                          f"{stat.mode(self.fitnesses):.2f}",
