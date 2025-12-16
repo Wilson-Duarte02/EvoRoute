@@ -10,7 +10,7 @@ See: https://docs.pytest.org/en/stable/
 import pytest
 
 import config
-from baselineGA import BaselineGA
+from Genetic_Algorithms.baselineGA import BaselineGA
 from world import World
 from city import City
 from pose import Pose

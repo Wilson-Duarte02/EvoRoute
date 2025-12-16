@@ -10,12 +10,12 @@
 # Last Modified: 18/08/25
 """
 
-from numpy.random import randint # https://numpy.org/doc/stable/reference/random/generated/numpy.random.randint.html
-from numpy.random import rand    # https://numpy.org/doc/stable/reference/random/generated/numpy.random.rand.html
 import random
+import math
 
-from abstractGA import AbstractGA
+from Genetic_Algorithms.abstractGA import AbstractGA
 import config
+import city
 
 from GA_Methods.searchMethods import SearchMethods as search
 from GA_Methods.crossoverMethods import CrossoverMethods as crossover
@@ -25,7 +25,7 @@ from GA_Methods.selectionMethods import SelectionMethods as selection
 """ A GA to solve the TSP
     This class extends the AbstractGA class.
 """
-class BaselineGA(AbstractGA):    
+class ElitistGA(AbstractGA):    
         
     """ Creates a new population and returns the best individual found so far.
         EDIT THIS METHOD: you will need to add the code that creates the new population.
@@ -34,10 +34,17 @@ class BaselineGA(AbstractGA):
     """
     def produce_new_generation(self):
         new_population = []
+        elite_fitnesses = []
+        elite_individuals = []
+
+        elite_individuals, elite_fitnesses = selection.elite_individuals_selection_elitist(self, elite_fitnesses, elite_individuals)
+
+        for index, value in enumerate(elite_individuals):
+            new_population.append(value)
 
         while len(new_population) < config.POPULATION_SIZE:
             for _ in range(len(self.population)):
-                
+
                 if config.SELECTION_METHOD == "tournament":
                     parent1 = selection.tournament_selection(self)
                     parent2 = selection.tournament_selection(self)
@@ -48,11 +55,12 @@ class BaselineGA(AbstractGA):
 
                 if random.random() < config.CROSSOVER_RATE:
                     new_population = crossover.single_point_crossover(self, parent1, parent2, new_population)
-                
                 if len(new_population) > 2:
                     random_offspring = random.sample(new_population, 1)
                     if random.random() < config.MUTATION_RATE:
                         new_population.append(mutation.mutation(self, random_offspring))
+                    if random.random() < config.OPTIMIZATION_RATE:
+                        new_population.append(self.optimization_search(new_population))
             
         self.population = new_population
 
@@ -77,6 +85,53 @@ class BaselineGA(AbstractGA):
                 total += search.a_star_search(self, city.pose, chromosome_cities_list[index + 1].pose)
 
         return total
+    
+    def calculate_fitness_scaling(self, fitnesses_list):
+        pass
+
+    def optimization_search(self, new_population: list) -> list:
+        """
+        Performs a small optimization
+        
+        :param self: Description
+        :param new_population: Description
+        :type new_population: list
+        :return: Description
+        :rtype: list
+        """
+
+        random_chromosome: list = selection.optimized_tournament_selection(self, new_population)
+        random_individual_cities: list = self.convert_chromosome_to_city_list(random_chromosome)
+        temp_individual_cities: list = []
+
+        while True:
+            random_city_index: int = random.randint(0, len(random_individual_cities) - 1)
+
+            if random_city_index + 1 < len(random_individual_cities):
+                initial_search: int = search.a_star_search(self, random_individual_cities[random_city_index].pose, random_individual_cities[random_city_index + 1].pose)
+            
+            for i in range(random_city_index + 1):
+                temp_individual_cities.append(random_individual_cities[i])
+
+            break
+
+        for index, value in enumerate(random_individual_cities):
+            if index > random_city_index:
+                test_search: int = search.a_star_search(self, random_individual_cities[random_city_index].pose, random_individual_cities[index].pose)
+
+                if test_search < initial_search:
+                    optimal_city: city = random_individual_cities[index]
+
+                    temp_individual_cities.append(optimal_city)
+                    break
+        
+        for index, value in enumerate(random_individual_cities):
+            if value not in temp_individual_cities:
+                temp_individual_cities.append(value)
+
+        optimized_chromosome: list = self.convert_city_list_to_chromosome(temp_individual_cities)
+        
+        return optimized_chromosome
 
     """ The stopping criteria. When this returns true, the GA will stop producing new generations.
         We have given you one implementation of this -- you could try out other implementations.
@@ -84,6 +139,7 @@ class BaselineGA(AbstractGA):
     def finished(self):
         return self.number_of_generations >= config.MAX_NUMBER_OF_GENERATIONS
     
+       
     #-------------------
     # The below conversion methods do nothing as are chromosome is just a list of cities; however, 
     #  if you decide to experiment with using a different representation, you may want to edit them.

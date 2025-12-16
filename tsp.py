@@ -10,9 +10,12 @@
 """
 
 from world import World
-from baselineGA  import *
 from environment import Environment
-from elitistGA import *
+
+from Genetic_Algorithms.baselineGA  import *
+from Genetic_Algorithms.elitistGA import *
+from Genetic_Algorithms.fitnessScaling_GA import *
+from Genetic_Algorithms.elitistFitnessScalingGA import *
 
 import time
 
@@ -31,10 +34,12 @@ def main():
         print("Which Genetic Algorithm would you like to use: ")
         print("- Baseline Genetic Algorithm")
         print("- Elitist Genetic Algorithm")
+        print("- Fitness Scaling Algorithm")
+        print("- Elitist Fitness Scaling Algorithm")
         print()
         print("---------------------------------------------------------")
         print()
-        user_input = input("(Baseline, Elitist) -> ")
+        user_input = input("(Baseline, Elitist, Fitness Scaling, Elitist Fitness Scaling) -> ")
         print()
         print("---------------------------------------------------------")
 
@@ -42,6 +47,12 @@ def main():
             break
         elif user_input.lower() == "elitist":
             config.GA_SELECTION = "elitist"
+            break
+        elif user_input.lower() == "fitness scaling":
+            config.GA_SELECTION = "fitness scaling"
+            break
+        elif user_input.lower() == "elitist fitness scaling":
+            config.GA_SELECTION = "elitist fitness scaling"
             break
         else:
             print()
@@ -187,23 +198,25 @@ def main():
                     print()
                     print("That is not an option")
                     print("Please try again!")
+            break
         
         else:
             print()
             print("That is not an option")
             print("Please try again!")
 
-        # show cities in the random order they were created in
-        display = Environment(world, "world -- cities in random order")
-        ga = BaselineGA(world)
-        break
-
     if config.GA_SELECTION == "baseline":
         display = Environment(world, "world -- cities in random order")
         ga = BaselineGA(world)
     elif config.GA_SELECTION == "elitist":
         display = Environment(world, "world -- cities in random order")
-        ga = ElitistGA(world)
+        ga = ElitistGA(world)      
+    elif config.GA_SELECTION == "fitness scaling":
+        display = Environment(world, "world -- cities in random order")
+        ga = FitnessScalingGA(world)
+    elif config.GA_SELECTION == "elitist fitness scaling":
+        display = Environment(world, "world -- cities in random order")
+        ga = ElitistFitnessScalingGA(world)
 
     solution, fitness = ga.run_GA()
     
