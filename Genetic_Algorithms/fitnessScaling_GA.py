@@ -85,10 +85,9 @@ class FitnessScalingGA(AbstractGA):
     
     def calculate_fitness_scaling(self, fitnesses_list):
         fitness_scaling = []
-        rank_fitnesses = selection.rank_selection_transform_ranking(self, fitnesses_list)
 
-        for index, value in enumerate(rank_fitnesses):
-            fitness_scaling.append((config.POPULATION_SIZE / ((math.e)** config.TRANSFORMATION_CONSTANT) - 1) * ((math.e)** (config.TRANSFORMATION_CONSTANT*value) - 1))
+        for index, value in enumerate(fitnesses_list):
+            fitness_scaling.append((value - min(fitnesses_list)) / (max(fitnesses_list) - min(fitnesses_list)))
 
 
         return fitness_scaling

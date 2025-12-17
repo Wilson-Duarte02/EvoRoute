@@ -82,6 +82,7 @@ class AbstractGA(ABC):
                                     f"{stats.skew(self.fitnesses):.2f}",
                                     f"{stats.kurtosis(self.fitnesses):.2f}"])
         elif config.GA_SELECTION == "fitness scaling":
+            self.calculate_fitness_of_population()
             with open('CSV_Files/fitness_scaling_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
                 csv_writer.writerow(["Generation Number", "Best Fitness", "Worst Fitness", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
@@ -118,6 +119,7 @@ class AbstractGA(ABC):
         while not self.finished():
             self.produce_new_generation()  
             self.number_of_generations = self.number_of_generations + 1
+            self.calculate_fitness_of_population()
 
             print("---------------------------------------------------------")
             print()          
@@ -171,6 +173,7 @@ class AbstractGA(ABC):
                                          f"{stats.skew(self.fitnesses):.2f}",
                                          f"{stats.kurtosis(self.fitnesses):.2f}"])
             elif config.GA_SELECTION == "fitness scaling":
+                self.calculate_fitness_of_population()
                 with open('CSV_Files/fitness_scaling_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
@@ -237,13 +240,16 @@ class AbstractGA(ABC):
                 self.best_individual = self.population[i]
 
     def calculate_fitness_scaling_of_population(self):
-        fitnesses = [self.calculate_fitness(i) for i in self.population]
+        self.fitnesses = [self.calculate_fitness(i) for i in self.population]
 
-        self.fitnesses = self.calculate_fitness_scaling(fitnesses)
+        fitness_scaling = self.calculate_fitness_scaling(self.fitnesses)
+        best_fitness_scaling = None
 
         # check for new best solution		
         for i in range(len(self.population)):
-            if ((self.best_individual == None) or (self.fitnesses[i] < self.best_fitness)):
+            if (best_fitness_scaling == None) or (fitness_scaling[i] < best_fitness_scaling):
+                best_fitness_scaling = fitness_scaling[i]
+                self.fitnesses = [self.calculate_fitness(i) for i in self.population]
                 self.best_fitness = self.fitnesses[i]
                 self.best_individual = self.population[i]
     
