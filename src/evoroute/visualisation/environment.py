@@ -1,15 +1,3 @@
-""" environment.py
-
- The Environment class.
-
-  You shouldn't need modify anything in this file -- unless part of your creative additions.
-  If you modify this file, tell us in your report.
-
-  Written by: Simon Parsons. 
-  Modified by: Helen Harman
-  Last Modified: 23/08/25
-"""
-
 from graphics import *
 
 """ Code for displaying the world. """

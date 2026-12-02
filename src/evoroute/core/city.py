@@ -1,11 +1,3 @@
-""" city.py
-
- The city class.
-
-  Written by: Helen Harman
-  Last Modified: 18/08/25
-"""
-
 import math
 
 """ Contains the cities that the agent needs to visit. """

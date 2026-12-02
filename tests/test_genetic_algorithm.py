@@ -1,12 +1,3 @@
-"""
-Tests for the baselineGA methods that are described within the brief.
-All tests passing provides an indication that you have implemented the suggested GA correctly -- this is just an indication.
-
-To test crossover, set your crossover point to 2 -- make sure you change this back to random once you have finished testing.
-
-See: https://docs.pytest.org/en/stable/
-"""
-
 import pytest
 
 import config

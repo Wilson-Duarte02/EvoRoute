@@ -1,15 +1,3 @@
-""" BaselineGA.py
-#
-# Your GA code. 
-#
-# This is the file you will modify.  
-# The code we have added to this file is to allow the application to run -- you will need to edit the code.
-#   (You can modify the other files -- if you do so, tell us about you have modified them in your report).
-#
-# Modified by XXX
-# Last Modified: 18/08/25
-"""
-
 import random
 import statistics as stat
 from scipy import stats

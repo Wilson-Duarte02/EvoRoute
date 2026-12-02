@@ -1,12 +1,3 @@
-""" pose.py
-#
-# Contains the pose class
-#
-# Written by: Simon Parsons
-# Modified by: Helen Harman
-# Last Modified: 01/02/24
-"""
-
 import math
 
     

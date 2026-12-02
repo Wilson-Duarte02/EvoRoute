@@ -1,18 +1,4 @@
-""" BaselineGA.py
-#
-# Your GA code. 
-#
-# This is the file you will modify.  
-# The code we have added to this file is to allow the application to run -- you will need to edit the code.
-#   (You can modify the other files -- if you do so, tell us about you have modified them in your report).
-#
-# Modified by XXX
-# Last Modified: 18/08/25
-"""
-
 import random
-import statistics as stat
-from scipy import stats
 import math
 
 from Genetic_Algorithms.abstractGA import AbstractGA
@@ -27,7 +13,7 @@ from GA_Methods.selectionMethods import SelectionMethods as selection
 """ A GA to solve the TSP
     This class extends the AbstractGA class.
 """
-class ElitistFitnessScalingGA(AbstractGA):    
+class ElitistGA(AbstractGA):    
         
     """ Creates a new population and returns the best individual found so far.
         EDIT THIS METHOD: you will need to add the code that creates the new population.
@@ -57,19 +43,17 @@ class ElitistFitnessScalingGA(AbstractGA):
 
                 if random.random() < config.CROSSOVER_RATE:
                     new_population = crossover.single_point_crossover(self, parent1, parent2, new_population)
-                
                 if len(new_population) > 2:
                     random_offspring = random.sample(new_population, 1)
                     if random.random() < config.MUTATION_RATE:
                         new_population.append(mutation.mutation(self, random_offspring))
                     if random.random() < config.OPTIMIZATION_RATE:
                         new_population.append(self.optimization_search(new_population))
-        
-        config.TRANSFORMATION_CONSTANT += 3 / config.POPULATION_SIZE
+            
         self.population = new_population
 
         # calculate the new fitness and return the best individual
-        self.calculate_fitness_scaling_of_population() # <-- this method is in abstractGA.py
+        self.calculate_fitness_of_population() # <-- this method is in abstractGA.py
         return (self.best_individual, self.best_fitness)
     
     
@@ -91,15 +75,8 @@ class ElitistFitnessScalingGA(AbstractGA):
         return total
     
     def calculate_fitness_scaling(self, fitnesses_list):
-        fitness_scaling = []
-        rank_fitnesses = selection.rank_selection_transform_ranking(self, fitnesses_list)
+        pass
 
-        for index, value in enumerate(rank_fitnesses):
-            fitness_scaling.append((config.POPULATION_SIZE / ((math.e)** config.TRANSFORMATION_CONSTANT) - 1) * ((math.e)** (config.TRANSFORMATION_CONSTANT*value) - 1))
-
-
-        return fitness_scaling
-    
     def optimization_search(self, new_population: list) -> list:
         """
         Performs a small optimization
@@ -143,13 +120,14 @@ class ElitistFitnessScalingGA(AbstractGA):
         optimized_chromosome: list = self.convert_city_list_to_chromosome(temp_individual_cities)
         
         return optimized_chromosome
-    
+
     """ The stopping criteria. When this returns true, the GA will stop producing new generations.
         We have given you one implementation of this -- you could try out other implementations.
     """
     def finished(self):
         return self.number_of_generations >= config.MAX_NUMBER_OF_GENERATIONS
     
+       
     #-------------------
     # The below conversion methods do nothing as are chromosome is just a list of cities; however, 
     #  if you decide to experiment with using a different representation, you may want to edit them.

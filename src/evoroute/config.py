@@ -1,13 +1,3 @@
-""" config.py
-#
-# Configuration information for the World. These are elements
-# to play with as you develop your solution.
-#
-# Written by: Simon Parsons
-# Modified by: Helen Harman
-# Last Modified: 25/08/25
-"""
-
 import random
 
 

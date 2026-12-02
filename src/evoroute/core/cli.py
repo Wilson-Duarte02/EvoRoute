@@ -1,21 +1,12 @@
-"""  tsp.py
-#
-# Displays the initial environment, runs the GA then displays the GA's result.
-#
-# run this using:
-# python3 tsp.py  OR  python tsp.py  
-#
-# Written by: Helen Harman based on code by Simon Parsons
-# Last Modified: 18/08/25
-"""
-
 from world import World
 from environment import Environment
 
-from Genetic_Algorithms.baselineGA  import *
-from Genetic_Algorithms.elitistGA import *
-from Genetic_Algorithms.fitnessScaling_GA import *
-from Genetic_Algorithms.elitistFitnessScalingGA import *
+from evoroute.algorithms.baseline import BaselineGA
+from evoroute.algorithms.elitist import ElitistGA
+from evoroute.algorithms.fitness_scaling import FitnessScalingGA
+from evoroute.algorithms.elitist_fitness_scaling import (
+    ElitistFitnessScalingGA
+)
 
 import time
 

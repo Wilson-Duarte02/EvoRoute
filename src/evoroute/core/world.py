@@ -1,12 +1,3 @@
-""" world.py
-
-  Contains the class that represents the World.
- 
-  Written by: Simon Parsons
-  Modified by: Helen Harman
-  Last Modified: 01/02/24
-"""
-
 import random
 import config
 from pose import Pose

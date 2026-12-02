@@ -1,12 +1,3 @@
-""" abstractGA.py
-
-  The abstract GA.  
-  You may want to modify this file when gathering experimental data to produce your results tables and plots.
-
-  Written by: Helen Harman
-  Last Modified: 18/08/25
-"""
-
 from abc import ABC, abstractmethod
 from scipy import stats
 import random
