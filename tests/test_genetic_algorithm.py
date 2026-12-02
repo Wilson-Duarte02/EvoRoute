@@ -1,4 +1,9 @@
 import pytest
+import monkeypatch
+
+from evoroute.operators.selection_methods import SelectionMethods
+from evoroute.operators.mutation_methods import MutationMethods
+from evoroute.operators.crossover_methods import CrossoverMethods
 
 from evoroute import config
 from evoroute.algorithms.baseline import BaselineGA
@@ -21,7 +26,7 @@ def test_selection():
     ga.calculate_fitness_of_population()
     
     # perform selction
-    winner = ga.perform_tournament_selection(3) # k = 3    
+    winner = SelectionMethods.tournament_selection(ga) # k = 3    
      
     # check the winner is correct
     assert winner == [City(Pose(1,1), 'a'), City(Pose(2,2), 'b')] 
@@ -38,7 +43,7 @@ def test_mutation():
     # get an individual
     individual_before = world.get_cities()
     # perform mutation
-    individual_after = ga.perform_mutation(individual_before.copy())
+    individual_after = MutationMethods.mutation(ga, [individual_before.copy()])
     
     # check that two cities have been swapped
     changes = []
@@ -52,9 +57,9 @@ def test_mutation():
     
    
     
-def test_crossover(): 
-    print("To use this test, temporarily change you crossover point to 2 instead of a random value!")
-
+def test_crossover():
+    monkeypatch.setattr("evoroute.operators.crossover_methods.random.randint", lambda a, b: 2)
+    
     # force crossover to happen by editing the config   
     config.CROSSOVER_RATE = 1
     config.NUMBER_OF_CITIES = 5
@@ -66,7 +71,7 @@ def test_crossover():
     # perform crossover
     world = World()
     ga = BaselineGA(world)
-    offspring1, offspring2 = ga.perform_crossover(individual1.copy(), individual2.copy())
+    offspring1, offspring2 = (CrossoverMethods.single_point_crossover(ga, individual1.copy(), individual2.copy(), []))
     
     # check offspring1
     assert offspring1[0] == City(Pose(0,0), 'a')

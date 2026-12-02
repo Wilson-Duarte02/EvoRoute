@@ -4,21 +4,15 @@ from evoroute import config
 class SelectionMethods():
 
     def tournament_selection(self):
-        random_individuals = random.sample(self.population, config.TOURNAMENT_SELECTION)
+    random_individuals = random.sample(
+        self.population,
+        config.TOURNAMENT_SELECTION
+    )
 
-        tournament_fitness = [self.calculate_fitness(i) for i in random_individuals]
-        
-        for index, value in enumerate(tournament_fitness):
-            if index + 2 > len(tournament_fitness):
-                if tournament_fitness[index] < tournament_fitness[0]:
-                    return tournament_fitness[index]
-            else:
-                if tournament_fitness[index] < tournament_fitness[index+1]:
-                    return random_individuals[index]
-                elif tournament_fitness[index+1] < tournament_fitness[index+2]:
-                    return random_individuals[index+1]
-                else:
-                    return random_individuals[index]
+    return min(
+        random_individuals,
+        key=self.calculate_fitness
+    )
                 
     def rank_selection_transform_ranking(self, temp_fitnesses_selection):
         final_fitnesses = temp_fitnesses_selection
@@ -82,7 +76,7 @@ class SelectionMethods():
         sorted_elite_fitnesses = sorted(elite_fitnesses_selection)
         
         for _ in range(2):
-            unsorted_index = elite_fitnesses_selection.index(sorted_elite_fitnesses[0])
+            elite_individuals = sorted(self.population, key=self.calculate_fitness)[:config.NUMBER_OF_ELITE_INDIVIDUALS]
             elite_fitnesses.append(elite_fitnesses_selection[unsorted_index])
             elite_individuals.append(self.population[unsorted_index])
             sorted_elite_fitnesses.pop(0)
