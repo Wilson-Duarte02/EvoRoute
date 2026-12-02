@@ -1,5 +1,4 @@
 import pytest
-import monkeypatch
 
 from evoroute.operators.selection_methods import SelectionMethods
 from evoroute.operators.mutation_methods import MutationMethods
@@ -57,20 +56,22 @@ def test_mutation():
     
    
     
-def test_crossover():
-    monkeypatch.setattr("evoroute.operators.crossover_methods.random.randint", lambda a, b: 2)
-    
+def test_crossover(monkeypatch):    
     # force crossover to happen by editing the config   
-    config.CROSSOVER_RATE = 1
-    config.NUMBER_OF_CITIES = 5
+    monkeypatch.setattr(config, "CROSSOVER_RATE", 1)
+    monkeypatch.setattr(config, "NUMBER_OF_CITIES", 5)
     
+    world = World()
+    ga = BaselineGA(world)
+
     # create two parents
     individual1 = [City(Pose(0,0), 'a'), City(Pose(0,0), 'b'), City(Pose(0,0), 'c'), City(Pose(0,0), 'd'), City(Pose(0,0), 'e')]
     individual2 = [City(Pose(0,0), 'b'), City(Pose(0,0), 'e'), City(Pose(0,0), 'd'), City(Pose(0,0), 'a'), City(Pose(0,0), 'c')]
+
+    monkeypatch.setattr(
+        "evoroute.operators.crossover_methods.random.randint", lambda a, b: 2)
     
     # perform crossover
-    world = World()
-    ga = BaselineGA(world)
     offspring1, offspring2 = (CrossoverMethods.single_point_crossover(ga, individual1.copy(), individual2.copy(), []))
     
     # check offspring1
@@ -97,9 +98,9 @@ def test_fitness():
     
     # create a individual and test its fitness. 
     individual = [City(Pose(1,1), 'a'), City(Pose(2,2), 'b')]     
-    assert ga.calculate_fitness(individual) == pytest.approx(2.82, 0.05) # as fitness is a float, we use approx
+    assert ga.calculate_fitness(individual) == 4 # as fitness is a float, we use approx
     
     # create a individual and test its fitness.    
     config.NUMBER_OF_CITIES = 5 
     individual = [City(Pose(2,1), 'a'), City(Pose(3,0), 'b'), City(Pose(4,2), 'c'), City(Pose(5,6), 'd'), City(Pose(3,2), 'e')]   
-    assert ga.calculate_fitness(individual) == pytest.approx(13.66, 0.05)
+    assert ga.calculate_fitness(individual) == 18

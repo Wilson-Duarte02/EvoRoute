@@ -1,4 +1,12 @@
-from evoroute.visualisation.graphics import *
+from evoroute.visualisation.graphics import (
+    GraphWin,
+    Point,
+    Circle,
+    Rectangle,
+    Line,
+    Text,
+    color_rgb
+)
 
 """ Code for displaying the world. """
 class Environment():
