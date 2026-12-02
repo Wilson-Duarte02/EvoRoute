@@ -1,5 +1,5 @@
 from world import World
-from environment import Environment
+from evoroute.visualisation import Environment
 
 from evoroute.algorithms.baseline import BaselineGA
 from evoroute.algorithms.elitist import ElitistGA

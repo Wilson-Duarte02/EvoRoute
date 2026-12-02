@@ -1,13 +1,13 @@
 import random
 
-from Genetic_Algorithms.abstractGA import AbstractGA
-import config
-import city
+from evoroute.algorithms.abstract import AbstractGA
+from evoroute import config
+from evoroute.core import city
 
-from GA_Methods.searchMethods import SearchMethods as search
-from GA_Methods.crossoverMethods import CrossoverMethods as crossover
-from GA_Methods.mutationMethods import MutationMethods as mutation
-from GA_Methods.selectionMethods import SelectionMethods as selection
+from evoroute.operators.search_methods import SearchMethods as search
+from evoroute.operators.crossover_methods import CrossoverMethods as crossover
+from evoroute.operators.mutation_methods import MutationMethods as mutation
+from evoroute.operators.selection_methods import SelectionMethods as selection
            
 """ A GA to solve the TSP
     This class extends the AbstractGA class.

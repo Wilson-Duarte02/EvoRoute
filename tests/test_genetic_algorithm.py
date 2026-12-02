@@ -1,10 +1,10 @@
 import pytest
 
-import config
-from Genetic_Algorithms.baselineGA import BaselineGA
-from world import World
-from city import City
-from pose import Pose
+from src.evoroute import config
+from src.evoroute.algorithms.baseline import BaselineGA
+from src.evoroute.core.world import World
+from src.evoroute.core.city import City
+from src.evoroute.core.pose import Pose
 
     
 def test_selection():

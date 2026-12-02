@@ -1,5 +1,5 @@
 import random
-import city
+from evoroute.core import city
 
 class MutationMethods():
     """

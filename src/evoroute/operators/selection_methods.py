@@ -1,5 +1,5 @@
 import random
-import config
+from evoroute import config
 
 class SelectionMethods():
 

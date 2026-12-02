@@ -4,7 +4,7 @@ import random
 import statistics as stat
 import csv
 
-import config
+from evoroute import config
 
 """ A class that contains some common GA methods and attributes. """
 class AbstractGA(ABC):
