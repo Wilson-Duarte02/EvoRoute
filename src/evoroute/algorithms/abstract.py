@@ -41,7 +41,7 @@ class AbstractGA(ABC):
         self.number_of_generations = 1 # initial population = 1st generation
 
         if config.GA_SELECTION == "baseline":
-            with open('CSV_Files/baseline_results.csv', 'w') as file:
+            with open('results/csv/baseline_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
                 csv_writer.writerow(["Generation Number", "Best Fitness", "Worst Fitness", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
                 csv_writer.writerow([f"{self.number_of_generations}",
@@ -57,7 +57,7 @@ class AbstractGA(ABC):
                                     f"{stats.skew(self.fitnesses):.2f}",
                                     f"{stats.kurtosis(self.fitnesses):.2f}"])
         elif config.GA_SELECTION == "elitist":
-            with open('CSV_Files/elitist_results.csv', 'w') as file:
+            with open('results/csv/elitist_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
                 csv_writer.writerow(["Generation Number", "Best Fitness", "Worst Fitness", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
                 csv_writer.writerow([f"{self.number_of_generations}",
@@ -74,7 +74,7 @@ class AbstractGA(ABC):
                                     f"{stats.kurtosis(self.fitnesses):.2f}"])
         elif config.GA_SELECTION == "fitness scaling":
             self.calculate_fitness_of_population()
-            with open('CSV_Files/fitness_scaling_results.csv', 'w') as file:
+            with open('results/csv/fitness_scaling_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
                 csv_writer.writerow(["Generation Number", "Best Fitness", "Worst Fitness", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
                 csv_writer.writerow([f"{self.number_of_generations}",
@@ -90,7 +90,7 @@ class AbstractGA(ABC):
                                     f"{stats.skew(self.fitnesses):.2f}",
                                     f"{stats.kurtosis(self.fitnesses):.2f}"])
         elif config.GA_SELECTION == "elitist fitness scaling":
-            with open('CSV_Files/elitist_fitness_scaling_results.csv', 'w') as file:
+            with open('results/csv/elitist_fitness_scaling_results.csv', 'w') as file:
                 csv_writer = csv.writer(file)
                 csv_writer.writerow(["Generation Number", "Best Fitness", "Worst Fitness", "Mean", "Median", "Mode", "Range", "Interquartile Range", "Variance", "Standard Deviation", "Skewness", "Kurtosis"])
                 csv_writer.writerow([f"{self.number_of_generations}",
@@ -134,7 +134,7 @@ class AbstractGA(ABC):
             print("---------------------------------------------------------")
 
             if config.GA_SELECTION == "baseline":
-                with open('CSV_Files/baseline_results.csv', 'a') as file:
+                with open('results/csv/baseline_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
                                          f"{self.best_fitness}",
@@ -149,7 +149,7 @@ class AbstractGA(ABC):
                                          f"{stats.skew(self.fitnesses):.2f}",
                                          f"{stats.kurtosis(self.fitnesses):.2f}"])
             elif config.GA_SELECTION == "elitist":
-                with open('CSV_Files/elitist_results.csv', 'a') as file:
+                with open('results/csv/elitist_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
                                          f"{self.best_fitness}",
@@ -165,7 +165,7 @@ class AbstractGA(ABC):
                                          f"{stats.kurtosis(self.fitnesses):.2f}"])
             elif config.GA_SELECTION == "fitness scaling":
                 self.calculate_fitness_of_population()
-                with open('CSV_Files/fitness_scaling_results.csv', 'a') as file:
+                with open('results/csv/fitness_scaling_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
                                         f"{self.best_fitness}",
@@ -180,7 +180,7 @@ class AbstractGA(ABC):
                                         f"{stats.skew(self.fitnesses):.2f}",
                                         f"{stats.kurtosis(self.fitnesses):.2f}"])
             elif config.GA_SELECTION == "elitist fitness scaling":
-                with open('CSV_Files/elitist_fitness_scaling_results.csv', 'a') as file:
+                with open('results/csv/elitist_fitness_scaling_results.csv', 'a') as file:
                     csv_writer = csv.writer(file)
                     csv_writer.writerow([f"{self.number_of_generations}",
                                         f"{self.best_fitness}",

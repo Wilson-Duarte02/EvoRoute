@@ -8,27 +8,22 @@ class SelectionMethods():
 
         return min(random_individuals, key=self.calculate_fitness)
                 
-    def rank_selection_transform_ranking(self, temp_fitnesses_selection):
-        final_fitnesses = temp_fitnesses_selection
-        rank_individuals = []
-        rank = len(temp_fitnesses_selection)
-        temp_rank = rank
-        sum_rank = 0
+        def rank_selection_transform_ranking(self, temp_fitnesses_selection):
+            n = len(temp_fitnesses_selection)
 
-        while temp_rank != 0:
-            sum_rank += temp_rank
-            temp_rank -= 1
+            if n == 0:
+                return []
 
-        sorted_fitnesses = sorted(temp_fitnesses_selection)
+            ranked_indices = sorted(range(n), key = lambda i: temp_fitnesses_selection[i])
 
-        for _ in range(len(temp_fitnesses_selection)):
-            unsorted_index = temp_fitnesses_selection.index(sorted_fitnesses[0])
-            final_fitnesses[unsorted_index] = rank / sum_rank
-            rank_individuals.append(self.population[unsorted_index])
-            sorted_fitnesses.pop(0)
-            rank -= 1
+            sum_rank = n * (n + 1) / 2
+            final_fitnesses = [0.0] * n
 
-        return final_fitnesses
+            for position, index in enumerate(ranked_indices):
+                rank = n - position
+                final_fitnesses[index] = rank / sum_rank
+
+            return final_fitnesses
     
     def optimized_tournament_selection(self, new_population):
         random_individuals = random.sample(new_population, config.TOURNAMENT_SELECTION)
@@ -42,7 +37,7 @@ class SelectionMethods():
         elite_individuals.append(individual.copy())
         elite_fitnesses.append(self.calculate_fitness(individual))
 
-    return elite_individuals, elite_fitnesses
+        return elite_individuals, elite_fitnesses
     
     def elite_parents_selection(self):
         return sorted(self.population, key = self.calculate_fitness)[:2]
