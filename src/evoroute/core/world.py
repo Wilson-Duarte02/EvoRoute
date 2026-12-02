@@ -1,7 +1,7 @@
 import random
 from evoroute import config
-from pose import Pose
-from city import City
+from evoroute.core.pose import Pose
+from evoroute.core.city import City
 
 """ Keeps track of the position of all the objects. """
 class World():

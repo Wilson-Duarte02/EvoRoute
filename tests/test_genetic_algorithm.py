@@ -1,10 +1,10 @@
 import pytest
 
-from src.evoroute import config
-from src.evoroute.algorithms.baseline import BaselineGA
-from src.evoroute.core.world import World
-from src.evoroute.core.city import City
-from src.evoroute.core.pose import Pose
+from evoroute import config
+from evoroute.algorithms.baseline import BaselineGA
+from evoroute.core.world import World
+from evoroute.core.city import City
+from evoroute.core.pose import Pose
 
     
 def test_selection():

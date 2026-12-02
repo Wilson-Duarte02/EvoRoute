@@ -1,5 +1,8 @@
-from world import World
-from evoroute.visualisation import Environment
+import time
+
+from evoroute import config
+from evoroute.core.world import World
+from evoroute.visualisation.environment import Environment
 
 from evoroute.algorithms.baseline import BaselineGA
 from evoroute.algorithms.elitist import ElitistGA
@@ -7,8 +10,6 @@ from evoroute.algorithms.fitness_scaling import FitnessScalingGA
 from evoroute.algorithms.elitist_fitness_scaling import (
     ElitistFitnessScalingGA
 )
-
-import time
 
 def main():
     world = World()

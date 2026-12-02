@@ -1,4 +1,4 @@
-from graphics import *
+from evoroute.visualisation.graphics import *
 
 """ Code for displaying the world. """
 class Environment():
